@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>右岸科技 — 软件定制开发：SaaS、App、小程序、企业内部系统</title>
+<meta name="description" content="右岸科技做软件定制开发：SaaS、App、小程序和企业内部系统。从需求梳理到上线维护，自研 4 款产品均在运营。电话 18603939630，邮箱 3217710568@qq.com。">
+<meta name="keywords" content="右岸科技,RIGHTBANK,软件定制开发,SaaS开发,App开发,小程序开发,企业内部系统">
+<meta property="og:title" content="右岸科技 — 软件定制开发">
+<meta property="og:description" content="从需求梳理到上线维护，做 SaaS、App、小程序和企业内部系统。电话 18603939630。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg:#f7f7f4;
+  --paper:#ffffff;
+  --ink:#1a1a1a;
+  --muted:#666660;
+  --line:#e3e3db;
+  --accent:#2447a3;
+  --accent-dark:#1b3784;
+  --font:"PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;line-height:1.65;font-size:15px}
+a{color:inherit;text-decoration:none}
+::selection{background:#d9e0f5;color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+#scroll-progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:200;pointer-events:none}
+img{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.mono{font-variant-numeric:tabular-nums}
+section{padding:80px 0;border-top:1px solid var(--line)}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(247,247,244,.94);border-bottom:1px solid var(--line);transition:background .25s,border-color .25s}
+nav.scrolled{background:#f7f7f4;border-bottom-color:#d4d4ca}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px}
+.logo{display:flex;align-items:baseline;gap:8px;font-weight:600;font-size:17px}
+.logo small{font-weight:400;color:var(--muted);font-size:11px;letter-spacing:.14em}
+.nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.nav-links a{padding:4px 0;position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav-links a:hover,.nav-links a.active{color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:18px}
+.nav-tel{font-size:14px}
+.nav-tel:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 24px;border-radius:10px;font-size:14px;font-weight:500;border:1px solid transparent;cursor:pointer;font-family:var(--font);transition:background .2s,border-color .2s,transform .2s,color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-ghost{border-color:var(--line);background:var(--paper);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-white{background:#fff;color:var(--accent)}
+.btn-white:hover{background:#e9edf8}
+.btn-sm{padding:7px 16px;font-size:13px}
+#menu-btn{display:none;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 12px;color:var(--ink);cursor:pointer;font-size:15px}
+
+.hero{padding:140px 0 0;border-top:none}
+.hero-kicker{font-size:13px;color:var(--muted);letter-spacing:.08em;margin-bottom:22px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start;padding-bottom:64px}
+.hero h1{font-size:clamp(34px,4.6vw,58px);font-weight:600;line-height:1.28;letter-spacing:-.01em;margin-bottom:24px}
+.hero h1 .mark{border-bottom:6px solid var(--accent);padding-bottom:2px}
+.hero-sub{color:var(--muted);font-size:16px;max-width:460px;margin-bottom:32px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero-contact{font-size:14px;color:var(--muted);margin-top:18px}
+.hero-contact a{color:var(--accent);font-weight:500}
+.hero-stage{position:relative}
+.hero-photo{background:#ebebe4;border-radius:20px;overflow:hidden}
+.hero-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;border:1px solid var(--line)}
+.hero-cap{margin-top:16px;font-size:13.5px;color:var(--muted);line-height:1.7}
+.hero-cap b{color:var(--ink);font-weight:600}
+.hero-cap a{color:var(--accent)}
+.hero-strip{border-top:1px solid var(--line)}
+.strip-inner{display:flex;align-items:center;justify-content:space-between;gap:12px 30px;flex-wrap:wrap;padding:18px 0;font-size:13px;color:var(--muted)}
+.strip-tags{display:flex;gap:0;flex-wrap:wrap}
+.strip-tags span{padding-right:22px;margin-right:22px;border-right:1px solid var(--line);white-space:nowrap}
+.strip-tags span:last-child{border-right:none}
+.strip-inner a{color:var(--accent)}
+
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.kicker{font-size:13px;color:var(--accent);letter-spacing:.08em;display:block;margin-bottom:8px}
+.sec-head h2{font-size:clamp(24px,3vw,32px);font-weight:600;line-height:1.4}
+.sec-head p{color:var(--muted);margin-top:8px;max-width:520px}
+.sec-count{font-size:13px;color:var(--muted)}
+.rail{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 14px;scrollbar-width:none;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail.dragging{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.rail img{-webkit-user-drag:none;user-select:none}
+.rail-ctrl{display:flex;align-items:center;gap:10px}
+.rail-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:17px;cursor:pointer;transition:background .2s,color .2s,border-color .2s;font-family:var(--font)}
+.rail-btn:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:#fff}
+.rail-btn:disabled{opacity:.35;cursor:default}
+.p-card{flex:0 0 404px;scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .3s,transform .4s cubic-bezier(.16,1,.3,1)}
+.p-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.p-img{aspect-ratio:3/2;overflow:hidden;background:#ebebe4}
+.p-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.p-card:hover .p-img img{transform:scale(1.05)}
+.p-body{padding:22px 24px 24px}
+.p-body .cat{font-size:12.5px;color:var(--muted)}
+.p-body h3{font-size:21px;font-weight:600;margin:4px 0 6px}
+.p-body p{color:var(--muted);font-size:14px}
+.p-body .links{margin-top:14px;font-size:14px;display:flex;gap:20px}
+.p-body .links a{color:var(--accent);position:relative}
+.p-body .links a::after,.contact-lines a::after,.strip-inner a::after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.p-body .links a:hover::after,.contact-lines a:hover::after,.strip-inner a:hover::after{transform:scaleX(1)}
+.rail-hint{font-size:13px;color:var(--muted)}
+
+.how-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.how-lead h2{font-size:clamp(26px,3.4vw,38px);font-weight:600;line-height:1.35;margin-bottom:14px}
+.how-lead p{color:var(--muted);max-width:360px}
+.how-lead .sticky{position:sticky;top:100px}
+.how-row{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:26px 0;border-top:1px solid var(--line)}
+.how-row:first-child{border-top:none;padding-top:0}
+.how-row .no{font-size:13px;color:var(--accent);padding-top:5px}
+.how-row h3{font-size:19px;font-weight:600;margin-bottom:6px}
+.how-row p{color:var(--muted);font-size:14px}
+
+.svc-index{border-top:1px solid var(--line)}
+.svc-row{display:grid;grid-template-columns:64px 1fr 340px;gap:24px;align-items:baseline;padding:28px 6px;border-bottom:1px solid var(--line);transition:background .25s,padding .25s}
+.svc-row:hover{background:var(--paper);padding-left:22px}
+.svc-row .no{font-size:13px;color:var(--muted)}
+.svc-row:hover .no{color:var(--accent)}
+.svc-row h3{font-size:clamp(20px,2.4vw,28px);font-weight:600;line-height:1.4}
+.svc-row p{color:var(--muted);font-size:14px}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.step{padding:28px 24px 0 0;border-right:1px solid var(--line)}
+.step:last-child{border-right:none}
+.step .no{font-size:clamp(36px,4vw,52px);font-weight:600;color:#d8d8cf;line-height:1.1;display:block;margin-bottom:14px;transition:color .3s}
+.step:hover .no{color:var(--accent)}
+.step h3{font-size:17px;font-weight:600;margin-bottom:4px}
+.step p{color:var(--muted);font-size:14px}
+
+.case-row{display:grid;grid-template-columns:170px 1fr 1fr;gap:24px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line);transition:background .25s}
+.case-row:hover{background:var(--paper)}
+.case-row .cat{font-size:13px;color:var(--muted)}
+.case-row h3{font-size:17px;font-weight:600;line-height:1.6}
+.case-row p{color:var(--muted);font-size:14px}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.about-grid h2{font-size:clamp(28px,3.6vw,40px);font-weight:600;line-height:1.35}
+.about-grid p{color:var(--muted);margin-bottom:22px}
+.about-facts{display:flex;flex-wrap:wrap;gap:8px 0;font-size:14px;color:var(--ink)}
+.about-facts span{padding-right:20px;margin-right:20px;border-right:1px solid var(--line)}
+.about-facts span:last-child{border-right:none;padding-right:0;margin-right:0}
+
+.contact{border-top:1px solid var(--line);padding:80px 0}
+.contact-card{background:var(--accent);color:#fff;border-radius:24px;padding:56px 56px 44px}
+.contact-top{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.contact-top h2{font-size:clamp(26px,3vw,34px);font-weight:600}
+.contact-top p{color:rgba(255,255,255,.72);font-size:14px}
+.contact-line{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.copy-btn{padding:7px 16px;font-size:12.5px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:transparent;color:rgba(255,255,255,.85);cursor:pointer;font-family:var(--font);transition:background .2s,color .2s,border-color .2s}
+.copy-btn:hover{background:rgba(255,255,255,.14);color:#fff}
+.copy-btn:active{transform:scale(.95)}
+.copy-btn.done{border-color:#7ee2b8;color:#7ee2b8}
+.contact-lines{display:flex;flex-direction:column;gap:10px;margin-bottom:34px}
+.contact-lines a{font-size:clamp(28px,4.6vw,48px);font-weight:600;line-height:1.3;word-break:break-all;width:fit-content;position:relative}
+.contact-actions{display:flex;gap:12px;flex-wrap:wrap}
+.contact-foot{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.22);font-size:13px;color:rgba(255,255,255,.72)}
+
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.foot-inner{display:flex;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;align-items:center}
+.foot-contact{display:flex;gap:20px;flex-wrap:wrap}
+.foot-contact a:hover{color:var(--accent)}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;font-size:12px}
+.foot-links a:hover{color:var(--ink)}
+
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes settle{from{opacity:0;transform:scale(1.05) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.hero-kicker{animation:rise .7s cubic-bezier(.16,1,.3,1) both}
+.hero h1{animation:rise .8s .1s cubic-bezier(.16,1,.3,1) both}
+.hero-sub{animation:rise .8s .2s cubic-bezier(.16,1,.3,1) both}
+.hero-actions{animation:rise .8s .3s cubic-bezier(.16,1,.3,1) both}
+.hero-contact{animation:rise .8s .38s cubic-bezier(.16,1,.3,1) both}
+.hero-stage{animation:settle 1s .2s cubic-bezier(.16,1,.3,1) both}
+.hero-strip{animation:rise .8s .48s cubic-bezier(.16,1,.3,1) both}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero-stage{max-width:520px}
+  .hero-photo img{aspect-ratio:16/10}
+  .how-grid,.about-grid{grid-template-columns:1fr;gap:32px}
+  .how-lead .sticky{position:static}
+  .svc-row{grid-template-columns:52px 1fr}
+  .svc-row p{grid-column:2}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .step:nth-child(2){border-right:none}
+  .step{padding-bottom:26px;border-bottom:1px solid var(--line)}
+  .step:nth-child(3),.step:nth-child(4){border-bottom:none;padding-top:26px}
+  .case-row{grid-template-columns:1fr;gap:6px}
+  .nav-tel{display:none}
+  .nav-links{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 32px 16px}
+  .nav-links.open{display:flex;animation:rise .25s ease both}
+  .nav-links a{padding:12px 0;font-size:15px}
+  #menu-btn{display:block}
+  .nav-cta{display:none}
+  .hero{padding-top:110px}
+  section,.contact{padding:56px 0}
+  .contact-card{padding:40px 30px 32px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 22px}
+  .hero-cap{font-size:13px}
+  .p-card{flex-basis:82vw}
+  .steps{grid-template-columns:1fr}
+  .step{border-right:none;padding-bottom:24px}
+  .step:nth-child(3){border-bottom:1px solid var(--line);padding-top:24px}
+  .step:nth-child(4){padding-top:24px}
+  .contact-card{border-radius:18px}
+  .strip-tags span{padding-right:14px;margin-right:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .rail{overflow-x:auto}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="scroll-progress"></div>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top">右岸科技<small>RIGHTBANK</small></a>
+    <div class="nav-links" id="nav-links">
+      <a href="#products">产品</a>
+      <a href="#ai">工作方式</a>
+      <a href="#services">服务</a>
+      <a href="#process">流程</a>
+      <a href="#cases">案例</a>
+      <a href="#about">关于</a>
+    </div>
+    <div class="nav-right">
+      <a class="nav-tel mono" href="tel:18603939630">18603939630</a>
+      <a href="#contact" class="btn btn-primary btn-sm nav-cta">联系我们</a>
+      <button id="menu-btn" aria-label="菜单">☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">右岸科技 · 软件定制开发</p>
+        <h1>我们帮你把软件<br>做出来，<br><span class="mark">并让它跑起来</span></h1>
+        <p class="hero-sub">从需求梳理到上线维护，做 SaaS、App、小程序和企业内部系统的定制开发。团队做过复杂业务系统，也做小成本的第一步。</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">说说你的项目</a>
+          <a href="mailto:3217710568@qq.com" class="btn btn-ghost">发邮件</a>
+        </div>
+        <p class="hero-contact">也可以直接打电话：<a class="mono" href="tel:18603939630">18603939630</a></p>
+      </div>
+      <div class="hero-stage">
+        <figure class="hero-photo">
+          <img src="images/hero.jpg" alt="工程师在终端前写代码的工作场景" onerror="this.parentNode.style.display='none'">
+        </figure>
+        <p class="hero-cap"><b>自研产品 4 款，均在运营：</b>Ridewhere、Memosift、TaxiEdu、追焦&nbsp;Focus。<a href="#contact">约时间演示 ›</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <div class="wrap strip-inner">
+      <div class="strip-tags">
+        <span>SaaS 系统</span>
+        <span>iOS / Android App</span>
+        <span>微信小程序</span>
+        <span>企业内部系统</span>
+      </div>
+      <a href="#contact">工作日 9:00–18:00</a>
+    </div>
+  </div>
+</header>
+
+<section id="products">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">产品</span>
+        <h2>我们自己做的产品</h2>
+        <p>每一款都真实上线。左右滑动，看给谁用、做什么。</p>
+      </div>
+      <div class="rail-ctrl">
+        <span class="sec-count" id="rail-count">01 / 04</span>
+        <button class="rail-btn" id="rail-prev" aria-label="上一个产品">←</button>
+        <button class="rail-btn" id="rail-next" aria-label="下一个产品">→</button>
+      </div>
+    </div>
+    <div class="rail reveal">
+      <article class="p-card">
+        <div class="p-img"><img src="images/ridewhere.jpg" alt="两位骑行者在公路上骑公路自行车" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
+        <div class="p-body">
+          <span class="cat">骑行运动 · iOS / Android / 小程序</span>
+          <h3>Ridewhere</h3>
+          <p>骑行记录工具：路线、轨迹、导航、活动，手机和小程序数据同步。</p>
+          <div class="links">
+            <a href="#contact">预约体验</a>
+            <a href="https://www.ridewhere.com/" target="_blank" rel="noopener">产品官网 ›</a>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-img"><img src="images/memosift.jpg" alt="iPhone 桌面特写，照片应用图标清晰可见" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
+        <div class="p-body">
+          <span class="cat">相册整理 · iOS</span>
+          <h3>Memosift</h3>
+          <p>iPhone 相册整理工具：找出重复和拍虚的照片视频，删掉后腾出空间。</p>
+          <div class="links">
+            <a href="#contact">预约体验</a>
+            <a href="#contact">联系我们 ›</a>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-img"><img src="images/taxiedu.jpg" alt="城市街道上行驶的出租车车队" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
+        <div class="p-body">
+          <span class="cat">企业管理 · SaaS</span>
+          <h3>TaxiEdu</h3>
+          <p>出租车公司管理系统：车辆、司机、订单、调度和对账，浏览器里直接用。</p>
+          <div class="links">
+            <a href="#contact">预约演示</a>
+            <a href="https://www.taxiedu.cn/" target="_blank" rel="noopener">产品官网 ›</a>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-img"><img src="images/focus.jpg" alt="摄影师在街头举起相机拍摄" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
+        <div class="p-body">
+          <span class="cat">约拍平台 · 摄影师与游客</span>
+          <h3>追焦 Focus</h3>
+          <p>摄影师与用户的约拍平台：景区留念、运动跟拍，线上下单，线下拍摄。</p>
+          <div class="links">
+            <a href="#contact">立即约拍</a>
+            <a href="https://www.focusfollow.cn/" target="_blank" rel="noopener">产品官网 ›</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="wrap how-grid">
+    <div class="how-lead reveal">
+      <div class="sticky">
+        <span class="kicker">工作方式</span>
+        <h2>先写清楚，<br>再动手</h2>
+        <p>项目怎么推进、什么时候能看到东西、做完之后谁负责，开工前就说明白。</p>
+      </div>
+    </div>
+    <div class="how-rows">
+      <div class="how-row reveal">
+        <span class="no mono">01</span>
+        <div>
+          <h3>需求、报价、工期落在文档里</h3>
+          <p>双方确认后才开始。中途改需求，先谈清楚对工期和价格的影响。</p>
+        </div>
+      </div>
+      <div class="how-row reveal">
+        <span class="no mono">02</span>
+        <div>
+          <h3>每周给你可运行的版本</h3>
+          <p>不是 PPT 和口头汇报。自己点一遍，进度一目了然。</p>
+        </div>
+      </div>
+      <div class="how-row reveal">
+        <span class="no mono">03</span>
+        <div>
+          <h3>上线后继续负责</h3>
+          <p>修 bug、做小改动、维护服务器，响应时间提前约定。项目做完，人不会消失。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">服务</span>
+        <h2>我们接这些活</h2>
+      </div>
+      <span class="sec-count">共 6 项</span>
+    </div>
+    <div class="svc-index">
+      <div class="svc-row reveal"><span class="no mono">01</span><h3>SaaS 产品研发</h3><p>账号、权限、订阅、后台管理，按业务做，能长期维护迭代。</p></div>
+      <div class="svc-row reveal"><span class="no mono">02</span><h3>iOS / Android App</h3><p>原生开发，协助上架应用商店，负责后续版本维护。</p></div>
+      <div class="svc-row reveal"><span class="no mono">03</span><h3>微信 / 多端小程序</h3><p>交易、预约、会员、活动，可接入微信支付。</p></div>
+      <div class="svc-row reveal"><span class="no mono">04</span><h3>企业内部系统</h3><p>客服、知识库、审批、工单。要用 AI 的环节，我们接入并调试好。</p></div>
+      <div class="svc-row reveal"><span class="no mono">05</span><h3>驻场开发</h3><p>工程师到你团队工作，直接对接现有系统和人员。</p></div>
+      <div class="svc-row reveal"><span class="no mono">06</span><h3>个人项目定制</h3><p>预算有限也能做。先做第一版跑起来，验证后再加功能。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">流程</span>
+        <h2>一个项目怎么走</h2>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="no mono">01</span><h3>需求澄清</h3><p>把目标和范围聊清楚，写成文档。</p></div>
+      <div class="step reveal"><span class="no mono">02</span><h3>原型确认</h3><p>先看界面原型，确认后再开发。</p></div>
+      <div class="step reveal"><span class="no mono">03</span><h3>开发</h3><p>按周交付能运行的版本。</p></div>
+      <div class="step reveal"><span class="no mono">04</span><h3>验收上线</h3><p>验收后部署上线，提供后续维护。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">案例</span>
+        <h2>给客户做的项目</h2>
+        <p>客户名称不便公开，可面谈提供合同与验收材料。</p>
+      </div>
+    </div>
+    <div class="case-row reveal"><span class="cat">出行 · 管理系统</span><h3>一家华北出租车公司（客户名可面谈提供）</h3><p>车辆、司机、订单管理系统，已投入日常使用。</p></div>
+    <div class="case-row reveal"><span class="cat">生活服务 · 双端 H5</span><h3>一家连锁充电服务商（客户名可面谈提供）</h3><p>客户端与内部审批端，两端均已上线。</p></div>
+    <div class="case-row reveal"><span class="cat">保险 · 工单系统</span><h3>一家理赔服务平台（客户名可面谈提供）</h3><p>客服工单系统，已上线运行。</p></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <h2 class="reveal">做项目的人，<br>直接跟你对接</h2>
+    <div class="reveal">
+      <p>右岸科技的团队有产品经理、设计师和开发工程师，核心成员平均 10 年以上业务系统开发经验。需求、报价、进度都由实际做项目的人负责，不经过销售转述。</p>
+      <div class="about-facts">
+        <span>产品经理</span>
+        <span>设计师</span>
+        <span>开发工程师</span>
+        <span>平均 10 年以上业务系统经验</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div class="contact-top">
+        <h2>聊聊你的项目</h2>
+        <p>SaaS 构想、App 改造、企业内部系统，都可以先聊。</p>
+      </div>
+      <div class="contact-lines">
+        <div class="contact-line"><a class="mono" href="tel:18603939630">18603939630</a><button class="copy-btn" data-copy="18603939630" type="button">复制</button></div>
+        <div class="contact-line"><a href="mailto:3217710568@qq.com">3217710568@qq.com</a><button class="copy-btn" data-copy="3217710568@qq.com" type="button">复制</button></div>
+      </div>
+      <div class="contact-actions">
+        <a href="tel:18603939630" class="btn btn-white">打电话</a>
+        <a href="mailto:3217710568@qq.com" class="btn btn-white">发邮件</a>
+      </div>
+      <div class="contact-foot">电话没人接时，发邮件留个言，我们会回复。工作日 9:00–18:00。</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>右岸科技 © 2026 保留所有权利</span>
+    <div class="foot-contact">
+      <a class="mono" href="tel:18603939630">18603939630</a>
+      <a href="mailto:3217710568@qq.com">3217710568@qq.com</a>
+    </div>
+    <div class="foot-links">
+      <a href="https://beian.mps.gov.cn/#/query/webSearch?code=11010502060395" target="_blank" rel="noopener">京公网安备11010502060395号</a>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2026022111号-1</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const menuBtn=document.getElementById('menu-btn');
+const navLinks=document.getElementById('nav-links');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const revealIO=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target;
+    revealIO.unobserve(el);
+    el.classList.add('in');
+    setTimeout(()=>{el.style.transitionDelay='0s';},750);
+  });
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>revealIO.observe(el));
+
+const heroImg=document.querySelector('.hero-photo img');
+if(heroImg&&!reduced){
+  let ticking=false;
+  const drift=()=>{
+    ticking=false;
+    heroImg.style.transform='translateY('+(Math.min(window.scrollY,600)*0.05)+'px)';
+  };
+  window.addEventListener('scroll',()=>{
+    if(!ticking){ticking=true;requestAnimationFrame(drift);}
+  },{passive:true});
+}
+
+const rail=document.querySelector('.rail');
+if(rail){
+  const prev=document.getElementById('rail-prev');
+  const next=document.getElementById('rail-next');
+  const count=document.getElementById('rail-count');
+  const cards=rail.querySelectorAll('.p-card');
+  const step=()=>cards[0].offsetWidth+24;
+  const update=()=>{
+    const i=Math.min(cards.length,Math.round(rail.scrollLeft/step())+1);
+    count.textContent=String(i).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+    prev.disabled=rail.scrollLeft<=4;
+    next.disabled=rail.scrollLeft>=rail.scrollWidth-rail.clientWidth-4;
+  };
+  let timer=null,resumeTimer=null,inView=false;
+  const play=()=>{
+    if(reduced||timer||!inView||document.hidden)return;
+    timer=setInterval(()=>{
+      if(rail.scrollLeft>=rail.scrollWidth-rail.clientWidth-4){
+        rail.scrollTo({left:0,behavior:'smooth'});
+      }else{
+        rail.scrollBy({left:step(),behavior:'smooth'});
+      }
+    },4000);
+  };
+  const stop=()=>{clearInterval(timer);timer=null;};
+  const restart=()=>{stop();clearTimeout(resumeTimer);resumeTimer=setTimeout(play,6000);};
+  prev.addEventListener('click',()=>{rail.scrollBy({left:-step(),behavior:reduced?'auto':'smooth'});restart();});
+  next.addEventListener('click',()=>{rail.scrollBy({left:step(),behavior:reduced?'auto':'smooth'});restart();});
+  rail.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  rail.addEventListener('pointerenter',stop);
+  rail.addEventListener('pointerleave',()=>{if(!down)play();});
+  document.addEventListener('visibilitychange',()=>{document.hidden?stop():play();});
+  new IntersectionObserver(entries=>{
+    entries.forEach(e=>{inView=e.isIntersecting;if(inView)play();else stop();});
+  },{threshold:.15}).observe(rail);
+  update();
+  let down=false,startX=0,startL=0,moved=false;
+  rail.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch')return;
+    down=true;moved=false;startX=e.clientX;startL=rail.scrollLeft;
+    rail.classList.add('dragging');
+    stop();clearTimeout(resumeTimer);
+  });
+  window.addEventListener('pointermove',e=>{
+    if(!down)return;
+    const dx=e.clientX-startX;
+    if(Math.abs(dx)>5)moved=true;
+    rail.scrollLeft=startL-dx;
+  });
+  window.addEventListener('pointerup',()=>{
+    if(!down)return;
+    down=false;rail.classList.remove('dragging');
+    restart();
+  });
+  rail.addEventListener('click',e=>{
+    if(moved){e.preventDefault();e.stopPropagation();moved=false;}
+  },true);
+}
+
+const navEl=document.querySelector('nav');
+const progress=document.getElementById('scroll-progress');
+const onScroll=()=>{
+  navEl.classList.toggle('scrolled',window.scrollY>8);
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+};
+window.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+
+document.querySelectorAll('.copy-btn').forEach(btn=>{
+  btn.addEventListener('click',async()=>{
+    const text=btn.dataset.copy;
+    try{
+      await navigator.clipboard.writeText(text);
+    }catch(err){
+      const ta=document.createElement('textarea');
+      ta.value=text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    btn.textContent='已复制 ✓';
+    btn.classList.add('done');
+    setTimeout(()=>{btn.textContent='复制';btn.classList.remove('done');},1600);
+  });
+});
+
+const linkMap={};
+navLinks.querySelectorAll('a').forEach(a=>{linkMap[a.getAttribute('href').slice(1)]=a;});
+const spyIO=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      Object.values(linkMap).forEach(a=>a.classList.remove('active'));
+      const link=linkMap[e.target.id];
+      if(link)link.classList.add('active');
+    }
+  });
+},{rootMargin:'-30% 0px -55% 0px'});
+['products','ai','services','process','cases','about'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)spyIO.observe(el);
+});
+</script>
+</body>
+</html>

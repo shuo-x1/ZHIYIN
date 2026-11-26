@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="职引——证据驱动的 AI 求职工作台">
+  <title>职引 · AI 求职工作台</title>
+  <link rel="stylesheet" href="/css/style.css?v=20261122t">
+  <link rel="stylesheet" href="/css/workspace.css?v=20261122t">
+  <link rel="stylesheet" href="/css/diagnosis.css?v=20261122t">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <button class="brand" data-action="workspace" aria-label="返回工作台"><span class="brand-mark">职</span><span class="brand-name">职引<small>AI 求职助手</small></span></button>
+        <button class="icon-button" id="collapse-sidebar" title="折叠侧栏" aria-label="折叠侧栏">‹</button>
+      </div>
+      <nav class="primary-nav" aria-label="主导航">
+        <p class="nav-label">求职工作区</p>
+        <button class="nav-item active" data-action="workspace"><span class="nav-index">01</span><span>工作台</span></button>
+        <button class="nav-item" data-action="radar"><span class="nav-index">02</span><span>岗位雷达</span><span class="count-badge" id="job-count">0</span></button>
+        <p class="nav-label">我的材料</p>
+        <button class="nav-item" data-action="profile"><span class="nav-index">03</span><span>职业档案</span></button>
+        <button class="nav-item" data-action="versions"><span class="nav-index">04</span><span>简历版本</span></button>
+        <p class="nav-label">AI 能力</p>
+        <button class="nav-item" data-action="consult"><span class="nav-index">05</span><span>Agent 会诊</span></button>
+        <button class="nav-item" data-action="interview"><span class="nav-index">06</span><span>模拟面试</span></button>
+        <button class="nav-item" data-action="applications"><span class="nav-index">07</span><span>投递台账</span></button>
+      </nav>
+      <section class="sidebar-jobs">
+        <div class="section-heading"><div class="job-heading-title"><span>目标岗位</span><small><i class="live-dot"></i><span id="job-source-status">联网同步</span></small></div><button id="refresh-jobs" title="重新联网搜索岗位">刷新来源</button></div>
+        <div class="job-search"><input id="job-search" type="search" placeholder="搜索岗位或技能" aria-label="搜索岗位"></div>
+        <div id="job-list" class="job-list"><div class="empty-compact">正在读取岗位来源…</div></div>
+      </section>
+      <div class="sidebar-footer">
+        <button class="service-status" data-action="settings"><span class="status-dot" id="service-dot"></span><span id="service-label">检查服务状态</span><span>设置</span></button>
+        <button class="profile-chip" data-action="profile"><span class="avatar" id="avatar">访</span><span><strong id="profile-name">访客用户</strong><small id="profile-target">尚未建立职业档案</small></span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><p class="eyebrow">证据驱动 · 只写真实经历</p><h1>求职工作台</h1></div>
+        <div class="topbar-context"><span id="context-role">未选择目标岗位</span><span class="separator"></span><span id="save-state">本地草稿</span></div>
+        <div class="topbar-actions">
+          <button class="button secondary" id="consult-button">开始会诊</button>
+          <button class="button primary" id="diagnose-button">诊断匹配度</button>
+        </div>
+      </header>
+
+      <div class="workspace-columns">
+        <section class="document-panel resume-panel">
+          <div class="panel-header">
+            <div><span class="panel-number">01</span><h2>我的简历</h2><span class="version-badge" id="version-name">原始版本</span></div>
+            <div class="segmented" aria-label="简历显示模式"><button class="active" id="resume-edit-mode">编辑</button><button id="resume-preview-mode">匹配预览</button></div>
+          </div>
+          <div class="document-toolbar">
+            <div class="toolbar-actions"><button class="toolbar-button primary" id="build-from-profile" title="根据职业档案生成简历草稿">生成简历</button><button class="toolbar-button toolbar-import" id="resume-upload-button" aria-label="导入 TXT 或 Markdown 简历文件" title="支持 TXT、Markdown 文本文件，最大 1MB"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"></path><path d="m7.5 8.5 4.5-4.5 4.5 4.5"></path><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg>导入简历</button><input type="file" id="resume-file" accept=".txt,.md,text/plain,text/markdown" hidden><div class="export-wrap"><button class="toolbar-button toolbar-export" id="export-button" title="把当前简历导出为文件">导出简历 ▾</button><div class="export-menu hidden" id="export-menu"><button type="button" data-export="pdf"><strong>PDF</strong><small>打印窗口选择“另存为 PDF”</small></button><button type="button" data-export="txt"><strong>TXT</strong><small>纯文本，方便粘贴到官网</small></button><button type="button" data-export="copy"><strong>复制全文</strong><small>直接粘贴到投递表单</small></button></div></div></div>
+            <span class="toolbar-hint" title="职引只使用你确认过的真实经历">仅真实经历</span>
+          </div>
+          <div class="document-body">
+            <textarea id="resume-editor" class="document-editor" placeholder="粘贴你的简历，或从职业档案生成。&#10;&#10;建议包含：求职意向、技能、项目经历、实习或工作经历。" aria-label="简历内容"></textarea>
+            <article id="resume-preview" class="document-preview hidden" aria-label="简历匹配预览"></article>
+          </div>
+          <footer class="panel-footer"><span id="resume-stats">0 字</span><span><i class="legend match"></i>已匹配 <i class="legend warning"></i>待核验</span></footer>
+        </section>
+
+        <section class="document-panel jd-panel">
+          <div class="panel-header">
+            <div><span class="panel-number">02</span><h2>岗位要求</h2></div>
+            <div class="segmented" aria-label="岗位来源"><button class="active" data-jd-source="library">岗位库</button><button data-jd-source="paste">粘贴</button><button data-jd-source="ocr">截图 OCR</button></div>
+          </div>
+          <div class="job-meta" id="job-meta"><div><strong>请选择有公开来源的岗位</strong><span>不会生成或补写不存在的招聘信息</span></div></div>
+          <div class="ocr-drop hidden" id="ocr-drop"><p>上传 JD 截图，识别后可继续编辑</p><button class="button secondary" id="ocr-upload-button">选择图片</button><input type="file" id="ocr-file" accept="image/jpeg,image/png,image/webp" hidden></div>
+          <div class="document-body">
+            <textarea id="jd-editor" class="document-editor hidden" placeholder="粘贴完整 JD。使用岗位库时，文本来自已记录的公开来源。" aria-label="岗位 JD"></textarea>
+            <article id="jd-preview" class="document-preview"><div class="empty-state"><span class="empty-line"></span><h3>从左侧选择目标岗位</h3><p>也可以粘贴 JD 或上传截图</p></div></article>
+          </div>
+          <footer class="panel-footer"><span id="jd-source">尚未选择来源</span><button id="add-application" disabled>加入投递清单</button></footer>
+        </section>
+      </div>
+
+      <section class="insight-drawer" id="insight-drawer">
+        <button class="drawer-handle" id="drawer-toggle"><span class="score-mini"><strong id="mini-score">—</strong><small>适配参考分</small></span><span id="drawer-summary">完成诊断后，在这里查看证据、差距与行动建议</span><span class="drawer-action">展开分析 ↑</span></button>
+        <div class="drawer-content">
+          <div class="drawer-tabs" role="tablist"><button class="active" data-tab="diagnosis">诊断结果</button><button data-tab="audit">简历体检</button><button data-tab="history">诊断历史</button><button data-tab="consultation">Agent 会诊</button><button data-tab="applications">投递台账</button><button class="drawer-interview" data-action="interview">进入模拟面试 →</button></div>
+          <div id="drawer-body" class="drawer-body"><div class="empty-state horizontal"><h3>等待诊断</h3><p>AI 结论将关联 JD 与简历原文，不会补写不存在的事实。</p></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="onboarding-dialog" class="modal onboarding-modal">
+    <form id="profile-form">
+      <div class="modal-intro"><span class="brand-mark">职</span><p class="eyebrow">个人职业档案</p><h2>先让职引了解真实的你</h2><p>事实、求职偏好和策略分开保存。AI 只能基于你确认的经历工作。</p></div>
+      <input type="hidden" id="profile-user-id">
+      <div class="form-grid">
+        <label>怎么称呼你<input id="profile-display-name" required maxlength="50" placeholder="例如：林同学"></label>
+        <label>岗位大类<select id="profile-target-category" required><option value="">请选择岗位大类</option></select></label>
+        <label>目标岗位<select id="profile-target-role" required disabled><option value="">请先选择岗位大类</option></select></label>
+        <label id="custom-role-label" class="hidden">手动填写岗位<input id="profile-target-role-custom" maxlength="100" placeholder="请输入你的目标岗位"></label>
+        <label>目标城市<input id="profile-target-city" placeholder="例如：杭州 / 远程"></label>
+        <label>期望薪资<select id="profile-salary"><option value="不限">不限 / 面议</option><option value="5k以下">5k 以下</option><option value="5k-8k">5k–8k</option><option value="8k-12k">8k–12k</option><option value="12k-20k">12k–20k</option><option value="20k以上">20k 以上</option></select></label>
+      </div>
+      <label>已掌握的技能<textarea id="profile-skills" rows="2" placeholder="只填写实际接触或使用过的技能，可说明熟练程度"></textarea></label>
+      <label>项目经历<textarea id="profile-projects" rows="4" placeholder="项目背景、使用技术、本人职责、真实产出。没有量化数据可以不填。"></textarea></label>
+      <label>实习或工作经历<textarea id="profile-experience" rows="3" placeholder="没有可以留空，不需要为了完整而编造"></textarea></label>
+      <label>明确排除的岗位<textarea id="profile-exclusions" rows="2" placeholder="例如：不接受驻场、外包或销售岗位"></textarea></label>
+      <div class="form-error hidden" id="profile-form-error" role="alert"></div>
+      <div class="privacy-note">演示版档案保存在服务内存，重启后清除。请勿填写身份证号等敏感信息。</div>
+      <div class="modal-actions"><button type="button" class="button text" id="skip-onboarding">先浏览工作台</button><button type="submit" class="button primary" id="profile-submit">保存并生成简历草稿</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="interview-dialog" class="modal interview-modal">
+    <div class="modal-header"><div><p class="eyebrow">按你的简历追问</p><h2>岗位模拟面试</h2></div><button class="icon-button" data-close="interview-dialog" aria-label="关闭">×</button></div>
+    <div id="interview-content" class="interview-content"><div class="empty-state"><h3>从简历证据开始追问</h3><p>问题来自当前 JD、简历技能和会诊风险，回答后继续深挖。</p><button class="button primary" id="start-interview">开始本场面试</button></div></div>
+  </dialog>
+
+  <dialog id="settings-dialog" class="modal settings-modal">
+    <div class="modal-header"><div><p class="eyebrow">本地诊断与数据</p><h2>服务与隐私</h2></div><button class="icon-button" data-close="settings-dialog" aria-label="关闭">×</button></div>
+    <div id="settings-content" class="settings-content"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="loading-bar hidden" id="loading-bar"></div>
+  <script type="module" src="/js/app.js?v=20261122t"></script>
+</body>
+</html>

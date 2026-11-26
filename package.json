@@ -1,0 +1,31 @@
+{
+  "name": "zhiyin-career-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "职引——证据驱动的 AI 求职工作台",
+  "type": "module",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "test": "node --test server/tests/*.test.js",
+    "check": "node --check server/server.js",
+    "import:jobs": "node scripts/import_chinese_jds.js",
+    "eval:rewrite": "node scripts/evaluate_rewrite.js",
+    "screenshots": "node scripts/capture_screenshots.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "ioredis": "^5.4.2",
+    "multer": "^2.5.0",
+    "mysql2": "^3.12.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  }
+}

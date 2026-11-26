@@ -1,0 +1,8 @@
+node_modules
+.env
+.git
+.gitignore
+npm-debug.log
+docs/screenshots
+server/tests
+scripts/capture_screenshots.js

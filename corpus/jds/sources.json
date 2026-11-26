@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "name": "腾讯招聘官网",
+      "api": "https://careers.tencent.com/tencentcareer/api/post/Query",
+      "usage": "公开岗位查询接口，按目标岗位自动检索"
+    },
+    {
+      "name": "百度招聘官网",
+      "page": "https://talent.baidu.com/jobs/social-list",
+      "usage": "读取官网公开页面中的岗位数据，详情跳转百度招聘原始页面"
+    },
+    {
+      "name": "网易招聘官网",
+      "api": "https://hr.163.com/api/hr163/position/queryPage",
+      "usage": "公开岗位查询接口，服务端支持关键词检索，详情跳转网易招聘原始页面"
+    },
+    {
+      "name": "美团招聘官网",
+      "api": "https://zhaopin.meituan.com/api/official/job/getJobList",
+      "usage": "公开岗位列表接口，接口不按关键词过滤，由本地按岗位名称与类别筛选"
+    }
+  ],
+  "unavailable": [
+    "BOSS直聘、智联招聘、前程无忧、猎聘未发现面向个人开发者的公开岗位查询接口，不使用爬虫或模拟登录",
+    "字节跳动、阿里巴巴官网接口需额外签名或返回 403，京东、小米官网列表需登录或为前端渲染，暂未接入"
+  ],
+  "policy": "仅接入公开可访问、可追溯原文的岗位来源；岗位有效性与最新要求以原始页面为准"
+}

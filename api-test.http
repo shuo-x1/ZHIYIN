@@ -1,0 +1,134 @@
+### 职引 API 手工联调（VS Code REST Client 兼容）
+### 前提：npm start 已启动；岗位数据来自 npm run import:jobs 的真实公开来源快照。
+### 注意：诊断/雷达所需的 jdText 请先从 GET /api/jds/:id 复制真实岗位正文，不要手写虚构招聘信息。
+
+@base = http://localhost:3000
+@userId = demo-user
+@jdId = 请替换为真实岗位id
+@interviewId = 请替换为创建的面试id
+@applicationId = 请替换为台账记录id
+@consultationId = 请替换为会诊id
+
+### 健康检查
+GET {{base}}/api/health
+
+### 岗位列表（支持 keyword、category 过滤）
+GET {{base}}/api/jds
+
+### 岗位详情（含完整 jdText 与来源链接）
+GET {{base}}/api/jds/{{jdId}}
+
+### 岗位雷达（resumeText 为本人真实简历文本）
+POST {{base}}/api/jds/radar
+Content-Type: application/json
+
+{
+  "resumeText": "请粘贴本人真实简历文本",
+  "preferences": { "exclusions": "外包" }
+}
+
+### 保存职业档案
+POST {{base}}/api/profile
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "displayName": "请填写称呼",
+  "targetRole": "请填写目标岗位",
+  "targetCity": "",
+  "salaryRange": "",
+  "skills": "请填写真实技能",
+  "projects": "请填写真实项目经历",
+  "experience": "",
+  "exclusions": ""
+}
+
+### 读取职业档案
+GET {{base}}/api/profile/{{userId}}
+
+### 诊断（jdText 使用真实岗位正文）
+POST {{base}}/api/diagnose
+Content-Type: application/json
+
+{
+  "resumeText": "请粘贴本人真实简历文本",
+  "jdText": "请粘贴来自 GET /api/jds/:id 的真实 jdText",
+  "jdId": "{{jdId}}"
+}
+
+### 诊断历史
+GET {{base}}/api/diagnose/history
+
+### 应用改写建议（original 必须来自简历原文，suggested 不得含 [请补充真实数据]）
+POST {{base}}/api/rewrite
+Content-Type: application/json
+
+{
+  "resumeText": "负责订单模块开发。",
+  "original": "负责订单模块开发。",
+  "suggested": "承担订单模块开发。"
+}
+
+### OCR 图片识别（需配置 OCR_ENDPOINT 与 OCR_AUTH_TOKEN；仅 JPG/PNG/WebP，最大 5MB）
+POST {{base}}/api/ocr-jd
+Content-Type: multipart/form-data; boundary=----ZhiyinBoundary
+
+------ZhiyinBoundary
+Content-Disposition: form-data; name="image"; filename="jd.png"
+Content-Type: image/png
+
+< ./jd.png
+------ZhiyinBoundary--
+
+### 发起多角色 Agent 会诊
+POST {{base}}/api/consultations
+Content-Type: application/json
+
+{
+  "resumeText": "请粘贴本人真实简历文本",
+  "jdText": "请粘贴来自 GET /api/jds/:id 的真实 jdText"
+}
+
+### 读取会诊结果
+GET {{base}}/api/consultations/{{consultationId}}
+
+### 创建模拟面试
+POST {{base}}/api/interviews
+Content-Type: application/json
+
+{
+  "resumeText": "请粘贴本人真实简历文本",
+  "jdText": "请粘贴来自 GET /api/jds/:id 的真实 jdText"
+}
+
+### 回答当前问题（初答后自动进入追问，追问后进入下一题）
+POST {{base}}/api/interviews/{{interviewId}}/answers
+Content-Type: application/json
+
+{
+  "answer": "请基于真实项目经历作答"
+}
+
+### 面试报告
+GET {{base}}/api/interviews/{{interviewId}}/report
+
+### 投递台账列表
+GET {{base}}/api/applications
+
+### 加入投递台账（仅管理台账，不触发外部平台自动投递）
+POST {{base}}/api/applications
+Content-Type: application/json
+
+{
+  "jdId": "{{jdId}}",
+  "jobTitle": "请填写真实岗位标题"
+}
+
+### 更新投递状态（saved/preparing/applied/interviewing/offer/rejected）
+PATCH {{base}}/api/applications/{{applicationId}}
+Content-Type: application/json
+
+{
+  "status": "applied",
+  "feedback": "请填写真实反馈"
+}
