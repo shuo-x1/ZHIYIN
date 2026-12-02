@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Inter","PingFang SC",sans-serif;background:#f3f2ee;padding:30px 34px}
+  .head{font-size:16px;font-weight:700;margin-bottom:4px;color:#24333d}
+  .sub{font-size:11px;color:#748078;margin-bottom:14px}
+  .editor{background:#1e2622;border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(33,47,43,.16)}
+  .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#16201c}
+  .dot{width:9px;height:9px;border-radius:50%;background:#3a4a42}
+  .dot:first-child{background:#a74c44}
+  .file{margin-left:10px;font-size:10px;color:#8fa89a;font-family:ui-monospace,monospace}
+  pre{padding:16px 18px;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:11.5px;line-height:1.75;color:#d8e6dc;overflow:hidden}
+  .k{color:#7fd1b9}
+  .s{color:#e0c184}
+  .c{color:#6d8578}
+  .n{color:#a8d0f0}
+</style>
+</head>
+<body>
+  <div class="head">匹配引擎核心：技能覆盖 70% + 文本相似度 30%</div>
+  <div class="sub">server/services/keyword-matcher.service.js —— 关键词加权覆盖与 TF-IDF 余弦共同决定匹配分</div>
+  <div class="editor">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="file">keyword-matcher.service.js</span></div>
+    <pre><span class="k">for</span> (<span class="k">const</span> keyword <span class="k">of</span> jdKeywords) {
+  totalWeight += keyword.weight;
+  <span class="k">const</span> jdEvidence = keywordEvidence(jd, keyword);
+  <span class="k">if</span> (keywordHit(resume, keyword)) {
+    matchedWeight += keyword.weight;
+    matched.push({ ...keyword, jdEvidence, evidence: keywordEvidence(resume, keyword) });
+  } <span class="k">else</span> {
+    missing.push({ ...keyword, jdEvidence });
+  }
+}
+
+<span class="c">// 覆盖不足时用文本相似度兜底，避免只按词典下结论</span>
+<span class="k">const</span> skillCoverage = totalWeight ? matchedWeight / totalWeight : <span class="n">0</span>;
+<span class="k">const</span> cosine = tfidfCosine(resume, jd);
+<span class="k">const</span> score = Math.round((skillCoverage * <span class="n">0.7</span> + cosine * <span class="n">0.3</span>) * <span class="n">100</span>);
+
+<span class="k">return</span> { score, matched, missing, categories,
+  notice: <span class="s">'只提示差距，不会替你新增经历'</span> };</pre>
+  </div>
+</body>
+</html>

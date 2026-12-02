@@ -1,119 +1,191 @@
-# 职引
+# 职引 · ZHIYIN
 
-证据驱动的 AI 求职工作台。当前版本实现职业建档、来源岗位库、岗位雷达、诊断改写、多角色 Agent 会诊、模拟面试和投递台账。
+> 证据驱动的 AI 求职工作台 —— **大模型会编，职引负责拦。**
 
-## 技术栈
+职引把求职中最关键的几个动作串成一条完整链路：**选岗位 → 对照差距 → 诊断改写 → 体检核验 → 收藏投递 → 模拟面试**。它最重要的立场只有一句话：
 
-- 前端：纯 HTML、CSS、JavaScript
-- 后端：Node.js 20+、Express
-- 数据：华为云 RDS MySQL（可选）、华为云 Redis（可选）
-- AI：华为云 MaaS（可选）、本地确定性规则（默认）
-- 图片识别：华为云 OCR（需配置）
+- 岗位必须有**公开来源**，可一键跳转原岗核对；
+- 每条建议都能**指回 JD 原句和简历原句**；
+- AI 只改表达、**不改事实**——凡是引入原文没有的数字、年份、技能的建议，一律拦截并禁用。
+
+## 为什么做这个
+
+求职者面对三个难题：
+
+1. **岗位信息分散且真假难辨**，常常看了很久才发现岗位早已下架；
+2. **简历与 JD 缺少直观对照**，只能凭感觉猜"我合不合适"，也不知道该改哪一句；
+3. **直接让大模型改简历会翻车**：模型为追求"匹配度"，会主动补写候选人并不掌握的技能、数字和年限，简历好看了，却经不起面试追问和背景调查。
+
+针对第三点，职引做了真实对照评测：同一批简历与 JD，让 DeepSeek 直接生成改写建议，再用职引的事实校验逐条核验——
+
+| 指标 | 规则引擎（自研） | DeepSeek 对照组 |
+| --- | --- | --- |
+| 评测规模 | 43 组真实 JD，产出 65 条改写 | 12 组真实调用，产出 43 条建议 |
+| 事实违规率 | **0%** | **55.8%**（模型主动编造） |
+| 处理方式 | 可一键应用率 81.5% | **24 条被拦截**，其余 19 条放行 |
+| 改写策略 | 5 种 | — |
+
+也就是说：**大模型原始输出里超过一半的建议在教用户编造，职引把它们全部拦在了简历之外。** 这组数据由评测脚本自动生成（`npm run eval:rewrite`），并直接展示在产品「设置 → 能力评测」面板里，可复现、非手写宣传。
+
+## 核心特色
+
+### 1. JD 与简历逐条对照，而不是只给一个分数
+左侧是简历原文，右侧是岗位 JD 原文，命中的关键词在两侧同步高亮，缺失的单独标红。每个差距都能点回 JD 原句和简历原句——用户看到的是"这个岗位要 Docker，而我的简历里一次都没出现"，而不是一个无法解释的 62 分。
+
+### 2. 岗位公开可溯源、持续更新
+岗位来自腾讯、百度、网易、美团等公开招聘页，每条记录带**来源名称、原始链接、采集时间**，可一键"查看原岗"跳转核对。系统不生成、不虚构岗位，也不把翻译内容冒充中文招聘。
+
+### 3. 改写建议能落地、不编造
+每条建议都有"现在的写法 / 改完是这样"的对照和修改理由，并带事实校验徽标：`✓ 事实一致` 可直接确认；`✗ 新增 ××` 的按钮被禁用。需要补真实数据的建议明确留空（`[请补充真实数据：…]`），由用户自己填。
+
+### 4. 按目标岗位和本人经历模拟面试
+问题不是通用题库，而是结合 JD 关键词与简历项目经历生成；作答后系统围绕技术点和模糊处继续追问，最后给出准备度评分、逐题反馈和差距清单。
+
+### 5. 岗位收藏与投递看板
+看好的岗位加入投递清单后，按"已保存 → 已投递 → 已约面 → 已拿 offer"状态流转，非法状态直接拦截，形成个人求职看板。
+
+### 6. 简历体检与事实溯源
+体检不只查格式：ATS 检查、关键词覆盖矩阵、AI 痕迹提示，并把简历里的数字、年份、技能**逐条列出、标注行号**。改写落地后，对应句在预览里整行高亮。
+
+## 完整功能
+
+| 模块 | 说明 |
+| --- | --- |
+| 岗位库 | 搜索、渠道筛选、加载更多；卡片带来源与采集时间 |
+| 简历导入 | 粘贴文本 / txt-md 导入 / OCR 识别 / 职业档案一键生成 |
+| 诊断改写 | 匹配分 + 分数构成、命中与缺失矩阵、改写建议、单条或全部一键确认 |
+| 能力差距 | 缺失关键词按类别给出"写在哪 + 可抄句式"，数字留空由用户填 |
+| 简历体检 | ATS 得分、关键词矩阵、AI 痕迹、事实溯源（按行号） |
+| 四角色会诊 | ATS / HR / 技术面试官 / 求职策略各自给出意见与分歧，汇总行动清单 |
+| 岗位雷达 | 按简历与偏好从真实岗位库推荐方向 |
+| 投递看板 | 收藏、状态流转、反馈记录 |
+| 模拟面试 | 出题、作答、追问、面试报告 |
+| 档案与版本 | 职业档案反复生成简历；每次改写自动存版本，可恢复 |
+| 导出 | Markdown / Word / PDF / 打印排版 |
+| 隐私边界 | 不自动投递；模型密钥只在服务端环境变量；草稿存本地浏览器 |
+
+## 技术架构
+
+```
+真实来源岗位 JD          简历文本
+        │                   │
+        └───────┬───────────┘
+                ▼
+   关键词匹配引擎（TF-IDF 余弦 + 150+ 词条分类词典
+                 + 中文二元组分词 + 英文词边界匹配）
+                ▼
+   ┌─────────────┬──────────────┐
+   │ 改写建议引擎 │ DeepSeek 大模型 │   ← 两条通道
+   │ （5 类策略）  │ （OpenAI 兼容）  │
+   └───────┬─────┴──────┬───────┘
+           ▼            ▼
+   事实校验（数字 / 年份 / 技能，两条通道共用）
+           │ 新增事实 → 拦截并禁用按钮
+           ▼
+   前端一键回写 · 整行高亮 · 事实溯源
+```
+
+旁路模块：岗位采集与来源元数据、投递看板状态机、模拟面试引擎、职业档案与版本管理、能力评测与质量保障。
+
+### 隐性工程投入（界面上不容易点出来，但决定了可信度）
+
+- **中文分词与词边界**：中文二元组分词并剔除虚词（避免把"性能"切碎）；英文技能用词边界匹配，修正了"JavaScript 被识别成 Java"这类误判。
+- **事实显示与校验分离**：技能识别与匹配共用词表；展示只保留硬技能（避免把"重构"当技能），校验保留完整词表（模型新增"性能优化"也会被拦）。
+- **降级容错**：RDS / Redis 未配置时自动降级为内存持久化与进程内缓存，任何环境都能跑通完整流程。
+- **可复现评测**：评测脚本产出全部指标并展示在产品内，对外数字一键复现。
+- **可感知回写**：确认后简历即时更新并整行高亮，多处改写可同时高亮。
 
 ## 快速启动
 
 ```bash
 npm install
-cp .env.example .env
-npm start
+cp .env.example .env   # Windows 手动复制
+npm start              # http://localhost:3000
 ```
 
-Windows 可手动复制 `.env.example` 为 `.env`。访问 `http://localhost:3000`。
+默认 `AI_PROVIDER=mock`（规则引擎演示），不模拟真实招聘数据；档案、面试、投递台账默认存内存，重启清除；简历草稿保存在当前浏览器。
 
-默认 `AI_PROVIDER=mock`，只用于演示规则诊断，不模拟真实招聘数据。档案、面试和投递台账默认保存在内存，重启后清除；简历草稿保存在当前浏览器。
+### 接入 DeepSeek（真实大模型）
 
-## 中文岗位自动搜索
+`.env` 只需填一项，并把 `AI_PROVIDER` 改为 `maas`：
 
-打开工作台、保存职业档案或点击“刷新”时，系统会按目标岗位并行查询腾讯招聘和百度招聘的公开岗位数据，自动同步中文岗位名称、地点、岗位职责和任职要求。单个来源失败不会影响其他来源。
+```
+AI_PROVIDER=maas
+DEEPSEEK_API_KEY=sk-xxxxxxxx
+```
 
-也可以手动生成中文岗位快照：
+端点默认 `https://api.deepseek.com/chat/completions`，模型默认 `deepseek-chat`。也可用 `MAAS_CHAT_URL / MAAS_API_KEY / MAAS_MODEL` 接任意 OpenAI 兼容服务。
+
+**模型输出会先过事实校验**：编造数字 / 年份 / 技能的建议会被标记 `blocked` 并在前端禁用。`AI_FALLBACK_MOCK=true` 时模型不可用会明确提示并降级为规则诊断。
+
+### 华为云服务（可选）
+
+| 服务 | 配置 | 说明 |
+| --- | --- | --- |
+| RDS MySQL | `MYSQL_ENABLED=true` + 连接信息 | 先执行 `server/sql/init.sql`；投递、诊断、会诊、面试、版本全部落库 |
+| Redis | `REDIS_ENABLED=true` + 连接信息 | 诊断结果缓存 |
+| OCR | `OCR_ENDPOINT` / `OCR_AUTH_TOKEN` | 岗位或简历截图识别 |
+| MaaS | 同 DeepSeek 配置段 | 任意 OpenAI 兼容对话服务 |
+
+密钥**绝不能提交到仓库**（`.env` 已在 `.gitignore`）。
+
+## 评测与质量
 
 ```bash
-npm run import:jobs
+npm test                    # 单元 + 接口测试
+npm run eval:rewrite        # 改写评测（默认跳过大模型组）
+node scripts/evaluate_rewrite.js --maas-limit=12   # 含 DeepSeek 对照组（消耗额度）
+npm run import:jobs         # 生成中文岗位快照
+npm run check               # 语法检查
 ```
 
-生成：
+- 单元与接口测试 **99 项**全部通过
+- HTTP 接口冒烟 **30 项**全部通过
+- 前端真实交互（Playwright + Edge）**11 项**全部通过，页面 JS 错误 0
 
-- `corpus/jds/chinese-jobs.json`：带原始链接、来源和采集时间的中文岗位快照。
-- `server/sql/seed.chinese-jobs.sql`：对应的真实岗位 SQL 种子。
+## 目录结构
 
-岗位是否仍开放、要求和地点是否变化，均以腾讯或百度招聘原始页面为准。接口失败或没有匹配岗位时不会生成替代数据。
-
-## 核心命令
-
-```bash
-npm run dev
-npm run check
-npm test
-npm run import:jobs
+```
+client/            前端（原生单页 + CSS 分模块）
+server/
+  routes/          各业务路由（诊断 / 改写 / 体检 / 会诊 / 面试 / 投递 / 评测…）
+  services/        核心逻辑
+    keyword-matcher.service.js   JD-简历匹配引擎
+    mock-ai.service.js           规则改写策略引擎
+    fact-guard.service.js        事实校验（防编造）
+    fact-trace.service.js        事实溯源（按行号）
+    gap-advice.service.js        能力差距建议
+    diagnose.service.js          模型 / 规则双通道调度
+    maas.service.js              DeepSeek（OpenAI 兼容）接入
+    eval-report.service.js       能力评测数据
+  sql/             建表与迁移脚本
+  tests/           单元与接口测试
+scripts/
+  evaluate_rewrite.js            改写评测（规则 / 模型对照）
+  import_chinese_jds.js          岗位快照导入
+corpus/jds/        真实来源中文岗位快照（带链接与采集时间）
+docs/              架构 / 部署 / 测试文档与评测报告
+output/submission/ 比赛材料：13 张红框标注截图、演示视频
+output/tech/       技术架构图与关键代码片段图
 ```
 
-## 云服务配置
+## 作品材料
 
-复制 `.env.example` 后按需填写：
+- `docs/eval-report.md` / `docs/eval-report.json`：规则引擎 vs DeepSeek 对照评测报告
+- `output/submission/`：13 张界面截图（红色方框标注重点交互）、完整流程演示视频
+- `output/tech/`：整体技术架构图、事实校验与匹配引擎关键代码片段图
 
-- MaaS：`AI_PROVIDER=maas`、`MAAS_CHAT_URL`、`MAAS_API_KEY`、`MAAS_MODEL`。`MAAS_CHAT_URL` 应填写实际的完整对话接口地址。
-- OCR：`OCR_ENDPOINT`、`OCR_AUTH_TOKEN`。生产环境应通过正式鉴权流程获取令牌，不要硬编码。
-- RDS：`MYSQL_ENABLED=true` 及连接信息，先执行 `server/sql/init.sql` 和真实岗位种子；旧库按需执行 `server/sql/migrate_20261201_persistence.sql`。开启后投递台账、诊断记录、会诊记录、面试会话、简历版本均落库，未开启时退回内存存储。
-- Redis：`REDIS_ENABLED=true` 及连接信息，用于诊断结果缓存。
+## 安全与合规
 
-MaaS 不可用时，`AI_FALLBACK_MOCK=true` 会明确提示并降级为规则结果。密钥不能提交到仓库。
+- 岗位只采集公开招聘页并保留来源链接与采集时间，不虚构、不冒充
+- 不自动投递：所有投递动作需用户在招聘平台自行确认
+- 模型密钥只从服务端环境变量读取，不下发浏览器；`.env` 不入库
+- 评测中简历为合成测试集（非真实用户数据），报告中已明确标注
 
-## API
+## 技术栈
 
-统一返回：
-
-```json
-{ "code": 0, "data": {}, "message": "success" }
-```
-
-主要接口：
-
-```text
-GET    /api/health
-GET    /api/jds
-GET    /api/jds/:id
-POST   /api/jds/search
-POST   /api/jds/radar
-POST   /api/profile
-GET    /api/profile/:userId
-POST   /api/diagnose
-GET    /api/diagnose/history
-POST   /api/rewrite
-POST   /api/resume/format
-POST   /api/resume/versions
-GET    /api/resume/versions
-POST   /api/ocr-jd
-POST   /api/consultations
-GET    /api/consultations/:id
-POST   /api/interviews
-POST   /api/interviews/:id/answers
-GET    /api/interviews/:id/report
-GET    /api/applications
-POST   /api/applications
-PATCH  /api/applications/:id
-```
-
-示例见 `api-test.http`，部署见 `docs/deploy.md`，自测见 `docs/test.md`。
-
-## 页面截图
-
-先启动服务，再在另一个终端执行：
-
-```bash
-npx playwright install chromium
-npm run screenshots
-```
-
-脚本自动截取工作台、诊断结果和改写结果，输出到 `docs/screenshots/`。截图使用明确标注的测试简历和岗位库中的真实来源 JD。
-
-## 当前边界
-
-- 本项目是比赛 MVP，不包含生产级账号认证和自动投递。
-- 面试本地规则只评估回答完整度，配置 MaaS 后才进行语义评估。
-- 岗位适配分是参考值，不代表企业 ATS 或录用结果。
-- 当前自动搜索接入腾讯招聘官网、百度招聘官网、网易招聘官网、美团招聘官网四个来源，尚未覆盖全部行业和招聘平台。
-- 字节跳动、阿里巴巴官网接口需额外签名或返回 403，京东、小米官网列表需登录或为前端渲染，因此暂未接入。
-- BOSS直聘、智联招聘、前程无忧、猎聘未发现面向个人开发者的公开岗位查询接口，因此不使用爬虫或模拟登录聚合。
-- RDS 建表与读写适配已完成，投递台账、诊断历史、会诊记录、面试会话和简历版本在 `MYSQL_ENABLED=true` 时落库；未配置数据库时自动使用内存存储，仅适合本地演示。
-- MaaS、OCR、RDS、Redis 需要在配置真实华为云凭据后完成联调验收。
+- 前端：原生 HTML / CSS / JavaScript（无框架）
+- 后端：Node.js 20+、Express
+- AI：DeepSeek（OpenAI 兼容）/ 华为云 MaaS（可选）、本地规则引擎（默认）
+- 数据：华为云 RDS MySQL（可选）、华为云 Redis（可选）
+- OCR：华为云 OCR（需配置）

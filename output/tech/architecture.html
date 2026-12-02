@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Inter","PingFang SC","Microsoft YaHei",sans-serif;background:#f3f2ee;padding:36px 40px;color:#24333d}
+  .title{font-size:22px;font-weight:750;letter-spacing:-.02em;margin-bottom:6px}
+  .sub{font-size:12px;color:#748078;margin-bottom:26px}
+  .flow{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .row{display:flex;gap:16px;justify-content:center;width:100%}
+  .node{background:#fff;border:1px solid #dce0da;border-radius:10px;padding:14px 18px;min-width:230px;box-shadow:0 2px 8px rgba(33,47,43,.06)}
+  .node b{display:block;font-size:14px;margin-bottom:5px}
+  .node span{display:block;font-size:11px;color:#748078;line-height:1.55}
+  .node.accent{border-color:#286b63;background:#e2efeb}
+  .node.guard{border:2px solid #286b63;background:#fff}
+  .node.out{background:#286b63;color:#fff;border-color:#286b63}
+  .node.out span{color:#cfe4dd}
+  .arrow{color:#286b63;font-size:18px;line-height:1}
+  .side{margin-top:22px;border-top:1px dashed #c9d0c8;padding-top:16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .chip{font-size:11px;background:#fff;border:1px solid #dce0da;border-radius:999px;padding:5px 12px;color:#4d5d55}
+  .note{margin-top:16px;font-size:11px;color:#748078;text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+  <div class="title">职引 · 整体技术架构</div>
+  <div class="sub">证据驱动：真实来源岗位 → 对照匹配 → 改写建议 → 事实校验 → 一键回写</div>
+  <div class="flow">
+    <div class="row">
+      <div class="node"><b>真实来源岗位 JD</b><span>公开招聘页 · 来源链接 · 采集时间</span></div>
+      <div class="node"><b>简历文本</b><span>粘贴 / txt 导入 / OCR / 职业档案生成</span></div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="node" style="min-width:520px"><b>关键词匹配引擎</b><span>TF-IDF 余弦 + 150 余词条分类词典 + 中文二元组分词 + 英文词边界匹配</span></div>
+    <div class="arrow">↓</div>
+    <div class="row">
+      <div class="node"><b>改写建议引擎</b><span>合并动作句 · 删虚结果 · 技术前置 · 补结果占位 · 技能排序</span></div>
+      <div class="node accent"><b>DeepSeek 大模型</b><span>OpenAI 兼容接口 · 诊断 / 改写 / 会诊 / 面试</span></div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="node guard" style="min-width:520px"><b>事实校验（两条通道共用）</b><span>抽取数字 / 年份 / 技能，比对改写前后差异，新增即拦截并禁用按钮</span></div>
+    <div class="arrow">↓</div>
+    <div class="node out" style="min-width:520px"><b>前端一键回写 · 高亮 · 事实溯源</b><span>改写确认后正文即时更新，刚改的句子整行高亮，事实按行号可追溯</span></div>
+  </div>
+  <div class="side">
+    <span class="chip">岗位采集与来源元数据</span>
+    <span class="chip">投递看板状态机</span>
+    <span class="chip">模拟面试引擎</span>
+    <span class="chip">职业档案与版本管理</span>
+    <span class="chip">能力评测与质量保障</span>
+  </div>
+  <div class="note">RDS / Redis 通过环境变量接入，未配置时自动降级为内存模式；模型密钥只从服务端环境变量读取。</div>
+</body>
+</html>
